@@ -8,8 +8,6 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
-
-	"golang.org/x/sys/windows"
 )
 
 // ProcessInfo 存储进程信息
@@ -168,40 +166,91 @@ func getProcessInfo(pid int) ProcessInfo {
 	}
 }
 
+//
+//func getProcessInfoWindows(pid int) ProcessInfo {
+//	name, cmdline, ppid := "unknown", "", 0
+//
+//	// 使用 wmic 获取详细信息
+//	wmicCmd := exec.Command("wmic", "process", "where", fmt.Sprintf("ProcessId=%d", pid), "get", "Name,ParentProcessId,CommandLine", "/format:list")
+//	if out, err := wmicCmd.Output(); err == nil {
+//		for _, line := range strings.Split(string(out), "\n") {
+//			line = strings.TrimSpace(line)
+//			if strings.HasPrefix(line, "Name=") {
+//				name = strings.TrimPrefix(line, "Name=")
+//			} else if strings.HasPrefix(line, "CommandLine=") {
+//				cmdline = strings.TrimPrefix(line, "CommandLine=")
+//			} else if strings.HasPrefix(line, "ParentProcessId=") {
+//				if v, e := strconv.Atoi(strings.TrimPrefix(line, "ParentProcessId=")); e == nil {
+//					ppid = v
+//				}
+//			}
+//		}
+//	}
+//
+//	// 如果 cmdline 仍为空，尝试用 Windows API 获取路径
+//	if cmdline == "" {
+//		hProcess, err := windows.OpenProcess(windows.PROCESS_QUERY_LIMITED_INFORMATION, false, uint32(pid))
+//		if err == nil {
+//			defer windows.CloseHandle(hProcess)
+//			buf := make([]uint16, windows.MAX_PATH)
+//			size := uint32(len(buf))
+//			if err := windows.QueryFullProcessImageName(hProcess, 0, &buf[0], &size); err == nil {
+//				cmdline = windows.UTF16ToString(buf[:size])
+//			}
+//		}
+//	}
+//
+//	return ProcessInfo{PID: pid, PPID: ppid, Name: name, Cmdline: cmdline}
+//}
+
 func getProcessInfoWindows(pid int) ProcessInfo {
 	name, cmdline, ppid := "unknown", "", 0
 
-	// 使用 wmic 获取详细信息
-	wmicCmd := exec.Command("wmic", "process", "where", fmt.Sprintf("ProcessId=%d", pid), "get", "Name,ParentProcessId,CommandLine", "/format:list")
-	if out, err := wmicCmd.Output(); err == nil {
-		for _, line := range strings.Split(string(out), "\n") {
-			line = strings.TrimSpace(line)
-			if strings.HasPrefix(line, "Name=") {
-				name = strings.TrimPrefix(line, "Name=")
-			} else if strings.HasPrefix(line, "CommandLine=") {
-				cmdline = strings.TrimPrefix(line, "CommandLine=")
-			} else if strings.HasPrefix(line, "ParentProcessId=") {
-				if v, e := strconv.Atoi(strings.TrimPrefix(line, "ParentProcessId=")); e == nil {
-					ppid = v
+	// 使用 wmic 获取进程详细信息
+	cmd := exec.Command("wmic", "process", "where", fmt.Sprintf("ProcessId=%d", pid), "get", "Name,ParentProcessId,CommandLine", "/format:list")
+	output, err := cmd.Output()
+	if err != nil {
+		// 如果 wmic 失败，尝试 tasklist（但 tasklist 无法获取 cmdline）
+		return ProcessInfo{PID: pid, Name: "unknown"}
+	}
+
+	lines := strings.Split(string(output), "\n")
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, "Name=") {
+			name = strings.TrimPrefix(line, "Name=")
+		} else if strings.HasPrefix(line, "CommandLine=") {
+			cmdline = strings.TrimPrefix(line, "CommandLine=")
+			// 清理可能的多余引号或空格
+			cmdline = strings.TrimSpace(cmdline)
+		} else if strings.HasPrefix(line, "ParentProcessId=") {
+			if val, err := strconv.Atoi(strings.TrimPrefix(line, "ParentProcessId=")); err == nil {
+				ppid = val
+			}
+		}
+	}
+
+	// 如果 cmdline 为空，尝试用 tasklist 获取可执行文件名（备用）
+	if cmdline == "" {
+		taskCmd := exec.Command("tasklist", "/fi", fmt.Sprintf("PID eq %d", pid), "/fo", "csv", "/nh")
+		if out, err := taskCmd.Output(); err == nil {
+			csvLine := strings.TrimSpace(string(out))
+			if csvLine != "" && !strings.Contains(csvLine, "INFO:") {
+				fields := strings.Split(csvLine, "\",\"")
+				if len(fields) >= 1 {
+					exeName := strings.Trim(fields[0], "\"")
+					cmdline = exeName
 				}
 			}
 		}
 	}
 
-	// 如果 cmdline 仍为空，尝试用 Windows API 获取路径
-	if cmdline == "" {
-		hProcess, err := windows.OpenProcess(windows.PROCESS_QUERY_LIMITED_INFORMATION, false, uint32(pid))
-		if err == nil {
-			defer windows.CloseHandle(hProcess)
-			buf := make([]uint16, windows.MAX_PATH)
-			size := uint32(len(buf))
-			if err := windows.QueryFullProcessImageName(hProcess, 0, &buf[0], &size); err == nil {
-				cmdline = windows.UTF16ToString(buf[:size])
-			}
-		}
+	return ProcessInfo{
+		PID:     pid,
+		PPID:    ppid,
+		Name:    name,
+		Cmdline: cmdline,
 	}
-
-	return ProcessInfo{PID: pid, PPID: ppid, Name: name, Cmdline: cmdline}
 }
 
 func getProcessInfoLinux(pid int) ProcessInfo {
