@@ -1,0 +1,76 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#edf1f4"/>
+
+  <rect x="36" y="30" width="1208" height="740" rx="16" fill="#ffffff" stroke="#cfd8df"/>
+  <rect x="36" y="30" width="1208" height="66" rx="16" fill="#ffffff"/>
+  <rect x="36" y="80" width="1208" height="16" fill="#ffffff"/>
+  <line x1="36" y1="96" x2="1244" y2="96" stroke="#dbe3e9"/>
+
+  <text x="72" y="70" fill="#17212b" font-family="Segoe UI, Arial" font-size="23" font-weight="800">Kill Process</text>
+  <text x="220" y="70" fill="#7b8790" font-family="Segoe UI, Arial" font-size="14">端口占用检测与进程清理</text>
+  <rect x="1086" y="47" width="116" height="30" rx="15" fill="#eef7f1" stroke="#bfdfc8"/>
+  <circle cx="1108" cy="62" r="5" fill="#2eaf63"/>
+  <text x="1121" y="67" fill="#287a49" font-family="Segoe UI, Arial" font-size="13" font-weight="700">已就绪</text>
+
+  <rect x="72" y="128" width="1130" height="92" rx="12" fill="#f7fafc" stroke="#dbe3e9"/>
+  <text x="100" y="164" fill="#53606a" font-family="Segoe UI, Arial" font-size="14" font-weight="700">查询端口</text>
+  <rect x="100" y="176" width="430" height="34" rx="8" fill="#ffffff" stroke="#cfd8df"/>
+  <text x="120" y="199" fill="#17212b" font-family="Consolas, monospace" font-size="17" font-weight="700">9010</text>
+  <rect x="548" y="176" width="110" height="34" rx="8" fill="#1f7a8c"/>
+  <text x="586" y="198" fill="#ffffff" font-family="Segoe UI, Arial" font-size="14" font-weight="800">查询</text>
+  <rect x="670" y="176" width="92" height="34" rx="8" fill="#ffffff" stroke="#cfd8df"/>
+  <text x="703" y="198" fill="#53606a" font-family="Segoe UI, Arial" font-size="14" font-weight="700">清空</text>
+  <text x="946" y="198" fill="#7b8790" font-family="Segoe UI, Arial" font-size="14">TCP LISTEN 进程会显示在下方列表</text>
+
+  <rect x="72" y="246" width="790" height="420" rx="12" fill="#ffffff" stroke="#dbe3e9"/>
+  <rect x="72" y="246" width="790" height="52" rx="12" fill="#f7fafc"/>
+  <rect x="72" y="282" width="790" height="16" fill="#f7fafc"/>
+  <text x="102" y="278" fill="#17212b" font-family="Segoe UI, Arial" font-size="18" font-weight="800">占用列表</text>
+  <text x="754" y="278" fill="#7b8790" font-family="Segoe UI, Arial" font-size="13">1 个结果</text>
+  <line x1="72" y1="298" x2="862" y2="298" stroke="#dbe3e9"/>
+
+  <text x="102" y="330" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12" font-weight="800">端口</text>
+  <text x="196" y="330" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12" font-weight="800">PID</text>
+  <text x="304" y="330" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12" font-weight="800">进程名称</text>
+  <text x="546" y="330" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12" font-weight="800">父进程</text>
+  <text x="720" y="330" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12" font-weight="800">状态</text>
+  <line x1="92" y1="346" x2="842" y2="346" stroke="#e6edf2"/>
+
+  <rect x="92" y="364" width="750" height="70" rx="10" fill="#ecf7f9" stroke="#bddfe7"/>
+  <text x="102" y="405" fill="#17212b" font-family="Consolas, monospace" font-size="18" font-weight="800">9010</text>
+  <text x="196" y="405" fill="#17212b" font-family="Consolas, monospace" font-size="18" font-weight="800">11660</text>
+  <text x="304" y="405" fill="#17212b" font-family="Segoe UI, Arial" font-size="17" font-weight="800">lghub_agent.exe</text>
+  <text x="546" y="405" fill="#53606a" font-family="Consolas, monospace" font-size="16">11604</text>
+  <rect x="720" y="384" width="86" height="30" rx="15" fill="#fff4e3" stroke="#efd29e"/>
+  <text x="746" y="404" fill="#a46b16" font-family="Segoe UI, Arial" font-size="13" font-weight="800">占用</text>
+
+  <rect x="92" y="470" width="750" height="84" rx="10" fill="#fbfcfd" stroke="#e6edf2"/>
+  <text x="116" y="504" fill="#53606a" font-family="Segoe UI, Arial" font-size="14" font-weight="700">提示</text>
+  <text x="116" y="534" fill="#7b8790" font-family="Segoe UI, Arial" font-size="14">确认右侧进程路径后，再选择终止占用进程或整个进程树。</text>
+
+  <rect x="890" y="246" width="312" height="420" rx="12" fill="#ffffff" stroke="#dbe3e9"/>
+  <text x="918" y="284" fill="#17212b" font-family="Segoe UI, Arial" font-size="18" font-weight="800">详情</text>
+  <rect x="918" y="314" width="256" height="78" rx="10" fill="#f7fafc" stroke="#e0e7ed"/>
+  <text x="940" y="344" fill="#7b8790" font-family="Segoe UI, Arial" font-size="13" font-weight="700">进程</text>
+  <text x="940" y="372" fill="#17212b" font-family="Segoe UI, Arial" font-size="20" font-weight="800">lghub_agent.exe</text>
+
+  <text x="918" y="426" fill="#7b8790" font-family="Segoe UI, Arial" font-size="13" font-weight="800">命令 / 路径</text>
+  <rect x="918" y="444" width="256" height="116" rx="10" fill="#fbfcfd" stroke="#e0e7ed"/>
+  <text x="940" y="474" fill="#17212b" font-family="Consolas, monospace" font-size="13">C:\Users\developer\workspace\</text>
+  <text x="940" y="498" fill="#17212b" font-family="Consolas, monospace" font-size="13">very-long-project-name\</text>
+  <text x="940" y="522" fill="#17212b" font-family="Consolas, monospace" font-size="13">node_modules\.bin\vite.exe</text>
+  <text x="940" y="546" fill="#7b8790" font-family="Segoe UI, Arial" font-size="12">长路径按行换行，详情区可复制完整内容</text>
+
+  <text x="918" y="594" fill="#7b8790" font-family="Segoe UI, Arial" font-size="13" font-weight="800">父进程</text>
+  <text x="918" y="626" fill="#17212b" font-family="Segoe UI, Arial" font-size="18" font-weight="800">lghub_system_tray.exe</text>
+  <text x="918" y="652" fill="#7b8790" font-family="Consolas, monospace" font-size="14">PID 11604</text>
+
+  <rect x="72" y="686" width="1130" height="1" fill="#dbe3e9"/>
+  <text x="72" y="732" fill="#7b8790" font-family="Segoe UI, Arial" font-size="13">选中一条占用记录后，可在右侧确认完整路径，再执行操作。</text>
+  <rect x="786" y="706" width="126" height="38" rx="9" fill="#ffffff" stroke="#cfd8df"/>
+  <text x="835" y="730" fill="#53606a" font-family="Segoe UI, Arial" font-size="14" font-weight="800">取消</text>
+  <rect x="928" y="706" width="126" height="38" rx="9" fill="#d94b4b"/>
+  <text x="960" y="730" fill="#ffffff" font-family="Segoe UI, Arial" font-size="14" font-weight="800">终止进程</text>
+  <rect x="1070" y="706" width="132" height="38" rx="9" fill="#a83c31"/>
+  <text x="1098" y="730" fill="#ffffff" font-family="Segoe UI, Arial" font-size="14" font-weight="800">终止进程树</text>
+</svg>
